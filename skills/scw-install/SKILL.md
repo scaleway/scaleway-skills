@@ -1,13 +1,11 @@
 ---
 name: scw-install
-description: Download and install the Scaleway CLI (scw) from GitHub releases on Windows, macOS, and Linux.
-  Use this skill whenever the user wants to install scw, set up the Scaleway CLI, or needs help getting the binary.
+description: How to download and install the Scaleway CLI (scw) from GitHub releases on Windows, macOS, and Linux. Use this skill whenever the user wants to install scw, set up the Scaleway CLI, or needs help getting the binary for their platform.
 ---
 
 # Scaleway CLI Installer
 
-This skill downloads and installs the Scaleway CLI (`scw`) binary from the
-[GitHub releases page](https://github.com/scaleway/scaleway-cli/releases).
+This skill downloads and installs the Scaleway CLI (`scw`) binary directly from the [GitHub releases page](https://github.com/scaleway/scaleway-cli/releases).
 
 ## Installation Steps
 
@@ -15,11 +13,9 @@ This skill downloads and installs the Scaleway CLI (`scw`) binary from the
 
 Check the operating system and architecture:
 
-- **macOS**: `uname -s` returns `Darwin`, check `uname -m` for `arm64` (Apple
-  Silicon) or `x86_64` (Intel)
+- **macOS**: `uname -s` returns `Darwin`, check `uname -m` for `arm64` (Apple Silicon) or `x86_64` (Intel)
 - **Linux**: `uname -s` returns `Linux`, check `uname -m` for architecture
-- **Windows**: Check if running on Windows (PowerShell: `$env:OS`, or check for
-  `Windows_NT`)
+- **Windows**: Check if running on Windows (PowerShell: `$env:OS`, or check for `Windows_NT`)
 
 ### 2. Fetch the latest release
 
@@ -69,8 +65,7 @@ sudo mv scw /usr/local/bin/
 Invoke-WebRequest -Uri "<download_url>" -OutFile "$env:TEMP\scw.exe"
 
 # Move to a directory in PATH (e.g., C:\Program Files\scw or user's bin)
-Move-Item -Path "$env:TEMP\scw.exe" -Destination "$env:USERPROFILE\bin\scw.exe"
-  -Force
+Move-Item -Path "$env:TEMP\scw.exe" -Destination "$env:USERPROFILE\bin\scw.exe" -Force
 ```
 
 ### 5. Verify installation
@@ -81,6 +76,5 @@ Run `scw version` to confirm the installation was successful.
 
 - Always use the latest release unless the user specifies a version
 - Ensure the download directory is cleaned up after installation
-- On macOS/Linux, if the user doesn't have sudo access, install to `~/bin` and remind
-  them to add it to PATH
+- On macOS/Linux, if the user doesn't have sudo access, install to `~/bin` and remind them to add it to PATH
 - On Windows, ensure the destination folder is in the PATH
