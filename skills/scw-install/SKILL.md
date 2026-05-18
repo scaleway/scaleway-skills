@@ -12,6 +12,7 @@ This skill downloads and installs the Scaleway CLI (`scw`) binary directly from 
 ### 1. Detect the user's platform
 
 Check the operating system and architecture:
+
 - **macOS**: `uname -s` returns `Darwin`, check `uname -m` for `arm64` (Apple Silicon) or `x86_64` (Intel)
 - **Linux**: `uname -s` returns `Linux`, check `uname -m` for architecture
 - **Windows**: Check if running on Windows (PowerShell: `$env:OS`, or check for `Windows_NT`)
@@ -19,17 +20,20 @@ Check the operating system and architecture:
 ### 2. Fetch the latest release
 
 Query the GitHub API to get the latest release:
+
 ```bash
 curl -s https://api.github.com/repos/scaleway/scaleway-cli/releases/latest
 ```
 
 Parse the JSON response to extract:
+
 - The `tag_name` (version)
 - The appropriate download URL based on platform
 
 ### 3. Download URL patterns
 
 The release artifacts are **direct binaries** (not archives) with this naming pattern:
+
 - **macOS Apple Silicon**: `scaleway-cli_<version>_darwin_arm64`
 - **macOS Intel (x86_64)**: `scaleway-cli_<version>_darwin_amd64`
 - **Linux x86_64**: `scaleway-cli_<version>_linux_amd64`
@@ -42,6 +46,7 @@ To get the download URL, find the asset in the release JSON and use its `browser
 ### 4. Download and install
 
 **macOS/Linux:**
+
 ```bash
 # Download the binary
 curl -L -o scw "<download_url>"
@@ -54,6 +59,7 @@ sudo mv scw /usr/local/bin/
 ```
 
 **Windows (PowerShell):**
+
 ```powershell
 # Download the binary
 Invoke-WebRequest -Uri "<download_url>" -OutFile "$env:TEMP\scw.exe"
